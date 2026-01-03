@@ -6,12 +6,11 @@
     <title>Cambridge Spelling Master</title>
     <style>
         :root {
-            --bg: #eef2f3;
+            --bg: #f0f7ff;
             --primary: #4361ee;
-            --secondary: #3f37c9;
             --accent: #f72585;
             --success: #4ade80;
-            --text: #2b2d42;
+            --error: #ff4d4d;
             --font-main: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
         }
 
@@ -21,57 +20,55 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px;
+            padding: 15px;
             margin: 0;
             min-height: 100vh;
         }
 
-        /* Top Difficulty Selector */
-        .difficulty-bar {
+        .nav-bar {
             display: flex;
             background: white;
-            padding: 5px;
+            padding: 8px;
             border-radius: 50px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             margin-bottom: 20px;
-            margin-top: 10px;
+            gap: 5px;
         }
 
-        .diff-btn {
+        .nav-btn {
             border: none;
-            padding: 12px 20px;
+            padding: 10px 18px;
             border-radius: 40px;
             cursor: pointer;
             font-family: var(--font-main);
             font-weight: bold;
             font-size: 0.9rem;
-            transition: 0.2s;
             background: transparent;
-            color: #777;
+            color: #888;
+            transition: 0.2s;
         }
 
-        .diff-btn.active {
+        .nav-btn.active {
             background: var(--primary);
             color: white;
-            box-shadow: 0 4px 0 #2b3a8c;
         }
 
-        #game-card {
+        #game-container {
             background: white;
             padding: 25px;
             border-radius: 35px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
             text-align: center;
             width: 100%;
-            max-width: 500px;
+            max-width: 550px;
             border: 6px solid #fff;
         }
 
-        .hint-tag {
+        .hint-badge {
             background: #fff0f6;
             color: #d63384;
             display: inline-block;
-            padding: 6px 18px;
+            padding: 6px 15px;
             border-radius: 20px;
             font-size: 0.9rem;
             margin-bottom: 15px;
@@ -79,244 +76,237 @@
             font-weight: bold;
         }
 
-        .audio-main {
+        .btn-audio {
             background: var(--accent);
             color: white;
             border: none;
-            padding: 15px 40px;
-            font-size: 1.6rem;
+            padding: 18px 0;
+            width: 80%;
+            font-size: 1.8rem;
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 6px 0 #b51763;
-            margin-bottom: 15px;
-            width: 80%;
+            margin-bottom: 10px;
         }
 
-        .audio-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #b51763; }
+        .btn-audio:active { transform: translateY(4px); box-shadow: 0 2px 0 #b51763; }
 
-        .zone-label {
-            font-size: 0.8rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
+        .label { font-size: 0.8rem; color: #bbb; text-transform: uppercase; margin-bottom: 5px; }
 
         .letter-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             margin: 15px 0;
             min-height: 60px;
         }
 
         .tile {
-            width: 48px;
-            height: 48px;
+            width: 52px;
+            height: 52px;
             background: white;
             border: 3px solid #333;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
+            font-size: 1.8rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 4px 0 #333;
+            box-shadow: 0 5px 0 #333;
             user-select: none;
-            transition: 0.1s;
+            transition: 0.2s;
         }
 
-        .tile.empty {
-            border: 2px dashed #ccc;
-            background: #fdfdfd;
-            box-shadow: none;
-        }
+        .tile.empty { border: 2px dashed #ddd; background: #fafafa; box-shadow: none; }
+        .tile.filled { border-color: var(--primary); box-shadow: 0 5px 0 var(--primary); color: var(--primary); }
+        .tile.wrong { background-color: #ffebee; border-color: var(--error); color: var(--error); box-shadow: 0 5px 0 var(--error); }
 
-        .tile.filled {
-            border-color: var(--primary);
-            box-shadow: 0 4px 0 var(--primary);
-            color: var(--secondary);
-        }
+        #msg { font-size: 1.5rem; height: 2.2rem; margin: 10px 0; font-weight: bold; }
 
-        #feedback {
-            font-size: 1.4rem;
-            height: 2rem;
-            margin: 10px 0;
+        .controls { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        
+        .btn-tool { 
+            background: #f8f8f8; 
+            border: 1px solid #ddd; 
+            color: #555; 
+            padding: 10px 20px; 
+            border-radius: 15px; 
+            cursor: pointer; 
+            font-family: var(--font-main);
             font-weight: bold;
         }
-
-        .utility-btns {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .btn-mute {
-            background: #f1f1f1;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 10px;
-            color: #888;
-            cursor: pointer;
-            font-family: var(--font-main);
-        }
+        .btn-backspace { background: #fff3f3; border-color: #ffcccc; color: #d63333; }
     </style>
 </head>
 <body>
 
-    <div class="difficulty-bar">
-        <button id="btn-PreA1" class="diff-btn active" onclick="setDifficulty('PreA1')">Starters</button>
-        <button id="btn-A1" class="diff-btn" onclick="setDifficulty('A1')">Movers</button>
-        <button id="btn-A2" class="diff-btn" onclick="setDifficulty('A2')">Flyers</button>
+    <div class="nav-bar">
+        <button id="btn-PreA1" class="nav-btn active" onclick="setLevel('PreA1')">Starters</button>
+        <button id="btn-A1" class="nav-btn" onclick="setLevel('A1')">Movers</button>
+        <button id="btn-A2" class="nav-btn" onclick="setLevel('A2')">Flyers</button>
     </div>
 
-    <div id="game-card">
-        <div id="type-hint" class="hint-tag">Loading...</div>
+    <div id="game-container">
+        <div id="hint" class="hint-badge">Hint: Category</div>
         <br>
-        <button class="audio-main" onclick="playAudio()">Listen 🔊</button>
+        <button class="btn-audio" onclick="playAudio()">Listen 🔊</button>
         
-        <div id="feedback"></div>
+        <div id="msg"></div>
 
-        <div class="zone-label">Your Spelling</div>
-        <div id="answer-area" class="letter-grid"></div>
+        <div class="label">Your Word:</div>
+        <div id="answer-grid" class="letter-grid"></div>
 
         <div style="border-bottom: 2px dashed #eee; margin: 20px 0;"></div>
 
-        <div class="zone-label">Tap Letters to Spell</div>
-        <div id="scramble-area" class="letter-grid"></div>
+        <div class="label">Tap letters:</div>
+        <div id="pool-grid" class="letter-grid"></div>
 
-        <div class="utility-btns">
-            <button class="btn-mute" onclick="resetCurrentWord()">Clear ↩️</button>
-            <button class="btn-mute" onclick="setupRound()">Skip ⏭️</button>
+        <div class="controls">
+            <button class="btn-tool btn-backspace" onclick="handleBackspace()">Backspace ⌫</button>
+            <button class="btn-tool" onclick="nextRound()">Skip Word ⏭️</button>
         </div>
     </div>
 
     <script>
-        // Data containing single words from your CSV files
-        const data = {
-            "PreA1": [
-                {"word": "apple", "cat": "Food and Drink"}, {"word": "bird", "cat": "Animals"}, {"word": "cake", "cat": "Food and Drink"}, {"word": "duck", "cat": "Animals"}, {"word": "fish", "cat": "Animals"}, {"word": "frog", "cat": "Animals"}, {"word": "horse", "cat": "Animals"}, {"word": "kite", "cat": "Toys"}, {"word": "mouse", "cat": "Animals"}, {"word": "nose", "cat": "Body"}, {"word": "orange", "cat": "Food and Drink"}, {"word": "pear", "cat": "Food and Drink"}, {"word": "snake", "cat": "Animals"}, {"word": "tiger", "cat": "Animals"}, {"word": "water", "cat": "Food and Drink"}, {"word": "zebra", "cat": "Animals"}, {"word": "happy", "cat": "Adjectives"}, {"word": "small", "cat": "Adjectives"}, {"word": "angry", "cat": "Adjectives"}, {"word": "beautiful", "cat": "Adjectives"}, {"word": "big", "cat": "Adjectives"}, {"word": "black", "cat": "Adjectives"}, {"word": "blue", "cat": "Adjectives"}, {"word": "brown", "cat": "Adjectives"}, {"word": "clean", "cat": "Adjectives"}, {"word": "closed", "cat": "Adjectives"}, {"word": "cool", "cat": "Adjectives"}, {"word": "correct", "cat": "Adjectives"}, {"word": "dirty", "cat": "Adjectives"}, {"word": "double", "cat": "Adjectives"}, {"word": "fantastic", "cat": "Adjectives"}, {"word": "fun", "cat": "Adjectives"}, {"word": "funny", "cat": "Adjectives"}, {"word": "good", "cat": "Adjectives"}, {"word": "great", "cat": "Adjectives"}, {"word": "green", "cat": "Adjectives"}, {"word": "long", "cat": "Adjectives"}, {"word": "new", "cat": "Adjectives"}, {"word": "nice", "cat": "Adjectives"}, {"word": "old", "cat": "Adjectives"}, {"word": "open", "cat": "Adjectives"}, {"word": "pink", "cat": "Adjectives"}, {"word": "purple", "cat": "Adjectives"}, {"word": "red", "cat": "Adjectives"}, {"word": "right", "cat": "Adjectives"}, {"word": "sad", "cat": "Adjectives"}, {"word": "short", "cat": "Adjectives"}, {"word": "sorry", "cat": "Adjectives"}, {"word": "white", "cat": "Adjectives"}, {"word": "yellow", "cat": "Adjectives"}, {"word": "young", "cat": "Adjectives"}
-            ],
-            "A1": [
-                {"word": "afraid", "cat": "Adjectives"}, {"word": "bottle", "cat": "Kitchen"}, {"word": "cheese", "cat": "Food"}, {"word": "doctor", "cat": "Jobs"}, {"word": "island", "cat": "Places"}, {"word": "market", "cat": "Places"}, {"word": "parent", "cat": "Family"}, {"word": "rabbit", "cat": "Animals"}, {"word": "shower", "cat": "Home"}, {"word": "ticket", "cat": "Travel"}, {"word": "village", "cat": "Places"}, {"word": "weather", "cat": "Nature"}, {"word": "asleep", "cat": "Adjectives"}, {"word": "awake", "cat": "Adjectives"}, {"word": "bad", "cat": "Adjectives"}, {"word": "best", "cat": "Adjectives"}, {"word": "better", "cat": "Adjectives"}, {"word": "boring", "cat": "Adjectives"}, {"word": "bottom", "cat": "Adjectives"}, {"word": "brave", "cat": "Adjectives"}, {"word": "brilliant", "cat": "Adjectives"}, {"word": "busy", "cat": "Adjectives"}, {"word": "careful", "cat": "Adjectives"}, {"word": "clever", "cat": "Adjectives"}, {"word": "cloudy", "cat": "Adjectives"}, {"word": "cold", "cat": "Adjectives"}, {"word": "curly", "cat": "Adjectives"}, {"word": "dangerous", "cat": "Adjectives"}, {"word": "different", "cat": "Adjectives"}, {"word": "difficult", "cat": "Adjectives"}, {"word": "dry", "cat": "Adjectives"}, {"word": "easy", "cat": "Adjectives"}, {"word": "exciting", "cat": "Adjectives"}, {"word": "fair", "cat": "Adjectives"}, {"word": "famous", "cat": "Adjectives"}, {"word": "fat", "cat": "Adjectives"}, {"word": "fine", "cat": "Adjectives"}, {"word": "first", "cat": "Adjectives"}, {"word": "frightened", "cat": "Adjectives"}, {"word": "hot", "cat": "Adjectives"}, {"word": "huge", "cat": "Adjectives"}, {"word": "hungry", "cat": "Adjectives"}, {"word": "ill", "cat": "Adjectives"}, {"word": "kind", "cat": "Adjectives"}, {"word": "last", "cat": "Adjectives"}, {"word": "lazy", "cat": "Adjectives"}, {"word": "loud", "cat": "Adjectives"}, {"word": "lucky", "cat": "Adjectives"}, {"word": "mean", "cat": "Adjectives"}, {"word": "naughty", "cat": "Adjectives"}, {"word": "only", "cat": "Adjectives"}, {"word": "opposite", "cat": "Adjectives"}, {"word": "poor", "cat": "Adjectives"}, {"word": "pretty", "cat": "Adjectives"}, {"word": "quick", "cat": "Adjectives"}, {"word": "quiet", "cat": "Adjectives"}, {"word": "ready", "cat": "Adjectives"}, {"word": "rich", "cat": "Adjectives"}, {"word": "right", "cat": "Adjectives"}, {"word": "safe", "cat": "Adjectives"}, {"word": "second", "cat": "Adjectives"}, {"word": "slow", "cat": "Adjectives"}, {"word": "soft", "cat": "Adjectives"}, {"word": "straight", "cat": "Adjectives"}, {"word": "strong", "cat": "Adjectives"}, {"word": "sunny", "cat": "Adjectives"}, {"word": "surprised", "cat": "Adjectives"}, {"word": "tall", "cat": "Adjectives"}, {"word": "terrible", "cat": "Adjectives"}, {"word": "thick", "cat": "Adjectives"}, {"word": "thin", "cat": "Adjectives"}, {"word": "thirsty", "cat": "Adjectives"}, {"word": "tired", "cat": "Adjectives"}, {"word": "top", "cat": "Adjectives"}, {"word": "weak", "cat": "Adjectives"}, {"word": "well", "cat": "Adjectives"}, {"word": "wet", "cat": "Adjectives"}, {"word": "windy", "cat": "Adjectives"}, {"word": "worse", "cat": "Adjectives"}, {"word": "worst", "cat": "Adjectives"}, {"word": "wrong", "cat": "Adjectives"}
-            ],
-            "A2": [
-                {"word": "airport", "cat": "Places"}, {"word": "bridge", "cat": "Places"}, {"word": "castle", "cat": "Places"}, {"word": "desert", "cat": "Nature"}, {"word": "factory", "cat": "Places"}, {"word": "museum", "cat": "Places"}, {"word": "police", "cat": "Jobs"}, {"word": "pyjamas", "cat": "Clothes"}, {"word": "science", "cat": "School"}, {"word": "stadium", "cat": "Places"}, {"word": "theatre", "cat": "Places"}, {"word": "umbrella", "cat": "Things"}, {"word": "alone", "cat": "Adjectives"}, {"word": "amazing", "cat": "Adjectives"}, {"word": "bored", "cat": "Adjectives"}, {"word": "broken", "cat": "Adjectives"}, {"word": "cheap", "cat": "Adjectives"}, {"word": "dark", "cat": "Adjectives"}, {"word": "deep", "cat": "Adjectives"}, {"word": "delicious", "cat": "Adjectives"}, {"word": "early", "cat": "Adjectives"}, {"word": "empty", "cat": "Adjectives"}, {"word": "enormous", "cat": "Adjectives"}, {"word": "enough", "cat": "Adjectives"}, {"word": "excellent", "cat": "Adjectives"}, {"word": "excited", "cat": "Adjectives"}, {"word": "expensive", "cat": "Adjectives"}, {"word": "extinct", "cat": "Adjectives"}, {"word": "far", "cat": "Adjectives"}, {"word": "fast", "cat": "Adjectives"}, {"word": "foggy", "cat": "Adjectives"}, {"word": "friendly", "cat": "Adjectives"}, {"word": "frightening", "cat": "Adjectives"}, {"word": "front", "cat": "Adjectives"}, {"word": "full", "cat": "Adjectives"}, {"word": "furry", "cat": "Adjectives"}, {"word": "glass", "cat": "Adjectives"}, {"word": "gold", "cat": "Adjectives"}, {"word": "half", "cat": "Adjectives"}, {"word": "hard", "cat": "Adjectives"}, {"word": "heavy", "cat": "Adjectives"}, {"word": "high", "cat": "Adjectives"}, {"word": "horrible", "cat": "Adjectives"}, {"word": "important", "cat": "Adjectives"}, {"word": "interested", "cat": "Adjectives"}, {"word": "interesting", "cat": "Adjectives"}, {"word": "kind", "cat": "Adjectives"}, {"word": "large", "cat": "Adjectives"}, {"word": "late", "cat": "Adjectives"}, {"word": "later", "cat": "Adjectives"}, {"word": "left", "cat": "Adjectives"}, {"word": "light", "cat": "Adjectives"}, {"word": "little", "cat": "Adjectives"}, {"word": "lost", "cat": "Adjectives"}, {"word": "lovely", "cat": "Adjectives"}, {"word": "low", "cat": "Adjectives"}, {"word": "lucky", "cat": "Adjectives"}, {"word": "married", "cat": "Adjectives"}, {"word": "metal", "cat": "Adjectives"}, {"word": "missing", "cat": "Adjectives"}, {"word": "modern", "cat": "Adjectives"}, {"word": "next", "cat": "Adjectives"}, {"word": "noisy", "cat": "Adjectives"}, {"word": "online", "cat": "Adjectives"}, {"word": "other", "cat": "Adjectives"}, {"word": "past", "cat": "Adjectives"}, {"word": "plastic", "cat": "Adjectives"}, {"word": "pleased", "cat": "Adjectives"}, {"word": "poor", "cat": "Adjectives"}, {"word": "ready", "cat": "Adjectives"}, {"word": "rich", "cat": "Adjectives"}, {"word": "right", "cat": "Adjectives"}, {"word": "rough", "cat": "Adjectives"}, {"word": "round", "cat": "Adjectives"}, {"word": "silver", "cat": "Adjectives"}, {"word": "soft", "cat": "Adjectives"}, {"word": "soon", "cat": "Adjectives"}, {"word": "special", "cat": "Adjectives"}, {"word": "strange", "cat": "Adjectives"}, {"word": "stripey", "cat": "Adjectives"}, {"word": "sure", "cat": "Adjectives"}, {"word": "sweet", "cat": "Adjectives"}, {"word": "terrible", "cat": "Adjectives"}, {"word": "tidy", "cat": "Adjectives"}, {"word": "untidy", "cat": "Adjectives"}, {"word": "usual", "cat": "Adjectives"}, {"word": "warm", "cat": "Adjectives"}, {"word": "wild", "cat": "Adjectives"}, {"word": "wonderful", "cat": "Adjectives"}, {"word": "wood", "cat": "Adjectives"}, {"word": "wooden", "cat": "Adjectives"}, {"word": "woollen", "cat": "Adjectives"}, {"word": "worried", "cat": "Adjectives"}
-            ]
+        // Data truncated for brevity, use your full vocab list here!
+        const vocab = {
+            "PreA1": [{"word": "apple", "cat": "Fruit"}, {"word": "angry", "cat": "Adjectives"}, {"word": "beautiful", "cat": "Adjectives"}, {"word": "big", "cat": "Adjectives"}, {"word": "black", "cat": "Adjectives"}, {"word": "blue", "cat": "Adjectives"}, {"word": "brown", "cat": "Adjectives"}, {"word": "clean", "cat": "Adjectives"}, {"word": "closed", "cat": "Adjectives"}, {"word": "cool", "cat": "Adjectives"}, {"word": "correct", "cat": "Adjectives"}, {"word": "dirty", "cat": "Adjectives"}, {"word": "double", "cat": "Adjectives"}, {"word": "fantastic", "cat": "Adjectives"}, {"word": "fun", "cat": "Adjectives"}, {"word": "funny", "cat": "Adjectives"}, {"word": "good", "cat": "Adjectives"}, {"word": "great", "cat": "Adjectives"}, {"word": "green", "cat": "Adjectives"}, {"word": "happy", "cat": "Adjectives"}, {"word": "long", "cat": "Adjectives"}, {"word": "new", "cat": "Adjectives"}, {"word": "nice", "cat": "Adjectives"}, {"word": "old", "cat": "Adjectives"}, {"word": "open", "cat": "Adjectives"}, {"word": "orange", "cat": "Adjectives"}, {"word": "pink", "cat": "Adjectives"}, {"word": "purple", "cat": "Adjectives"}, {"word": "red", "cat": "Adjectives"}, {"word": "right", "cat": "Adjectives"}, {"word": "sad", "cat": "Adjectives"}, {"word": "short", "cat": "Adjectives"}, {"word": "small", "cat": "Adjectives"}, {"word": "sorry", "cat": "Adjectives"}, {"word": "white", "cat": "Adjectives"}, {"word": "yellow", "cat": "Adjectives"}, {"word": "young", "cat": "Adjectives"}, {"word": "afternoon", "cat": "Adverbs"}, {"word": "again", "cat": "Adverbs"}, {"word": "back", "cat": "Adverbs"}, {"word": "here", "cat": "Adverbs"}, {"word": "now", "cat": "Adverbs"}, {"word": "often", "cat": "Adverbs"}, {"word": "there", "cat": "Adverbs"}, {"word": "today", "cat": "Adverbs"}, {"word": "too", "cat": "Adverbs"}, {"word": "very", "cat": "Adverbs"}, {"word": "well", "cat": "Adverbs"}, {"word": "and", "cat": "Conjunctions"}, {"word": "but", "cat": "Conjunctions"}, {"word": "or", "cat": "Conjunctions"}, {"word": "apple", "cat": "Food and Drink"}, {"word": "banana", "cat": "Food and Drink"}, {"word": "beans", "cat": "Food and Drink"}, {"word": "bread", "cat": "Food and Drink"}, {"word": "burger", "cat": "Food and Drink"}, {"word": "cake", "cat": "Food and Drink"}, {"word": "candy", "cat": "Food and Drink"}, {"word": "carrot", "cat": "Food and Drink"}, {"word": "cheese", "cat": "Food and Drink"}, {"word": "chicken", "cat": "Food and Drink"}, {"word": "chips", "cat": "Food and Drink"}, {"word": "coconut", "cat": "Food and Drink"}, {"word": "coffee", "cat": "Food and Drink"}, {"word": "cola", "cat": "Food and Drink"}, {"word": "dinner", "cat": "Food and Drink"}, {"word": "drink", "cat": "Food and Drink"}, {"word": "egg", "cat": "Food and Drink"}, {"word": "fish", "cat": "Food and Drink"}, {"word": "food", "cat": "Food and Drink"}, {"word": "fruit", "cat": "Food and Drink"}, {"word": "grapes", "cat": "Food and Drink"}, {"word": "juice", "cat": "Food and Drink"}, {"word": "lemon", "cat": "Food and Drink"}, {"word": "lemonade", "cat": "Food and Drink"}, {"word": "lime", "cat": "Food and Drink"}, {"word": "lunch", "cat": "Food and Drink"}, {"word": "mango", "cat": "Food and Drink"}, {"word": "meat", "cat": "Food and Drink"}, {"word": "milk", "cat": "Food and Drink"}, {"word": "onion", "cat": "Food and Drink"}, {"word": "pea", "cat": "Food and Drink"}, {"word": "pear", "cat": "Food and Drink"}, {"word": "pie", "cat": "Food and Drink"}, {"word": "pineapple", "cat": "Food and Drink"}, {"word": "potato", "cat": "Food and Drink"}, {"word": "rice", "cat": "Food and Drink"}, {"word": "sausage", "cat": "Food and Drink"}, {"word": "supper", "cat": "Food and Drink"}, {"word": "tea", "cat": "Food and Drink"}, {"word": "tomato", "cat": "Food and Drink"}, {"word": "water", "cat": "Food and Drink"}, {"word": "watermelon", "cat": "Food and Drink"}, {"word": "bird", "cat": "Animals"}, {"word": "cat", "cat": "Animals"}, {"word": "cow", "cat": "Animals"}, {"word": "crocodile", "cat": "Animals"}, {"word": "dog", "cat": "Animals"}, {"word": "donkey", "cat": "Animals"}, {"word": "duck", "cat": "Animals"}, {"word": "elephant", "cat": "Animals"}, {"word": "frog", "cat": "Animals"}, {"word": "giraffe", "cat": "Animals"}, {"word": "goat", "cat": "Animals"}, {"word": "hippo", "cat": "Animals"}, {"word": "horse", "cat": "Animals"}, {"word": "jellyfish", "cat": "Animals"}, {"word": "lizard", "cat": "Animals"}, {"word": "monkey", "cat": "Animals"}, {"word": "mouse", "cat": "Animals"}, {"word": "pet", "cat": "Animals"}, {"word": "pig", "cat": "Animals"}, {"word": "polar", "cat": "Animals"}, {"word": "sheep", "cat": "Animals"}, {"word": "snake", "cat": "Animals"}, {"word": "spider", "cat": "Animals"}, {"word": "tiger", "cat": "Animals"}, {"word": "zebra", "cat": "Animals"}, {"word": "zoo", "cat": "Animals"}],
+            "A1": [{"word": "afraid", "cat": "Adjectives"}, {"word": "asleep", "cat": "Adjectives"}, {"word": "awake", "cat": "Adjectives"}, {"word": "bad", "cat": "Adjectives"}, {"word": "best", "cat": "Adjectives"}, {"word": "better", "cat": "Adjectives"}, {"word": "boring", "cat": "Adjectives"}, {"word": "bottom", "cat": "Adjectives"}, {"word": "brave", "cat": "Adjectives"}, {"word": "brilliant", "cat": "Adjectives"}, {"word": "busy", "cat": "Adjectives"}, {"word": "careful", "cat": "Adjectives"}, {"word": "clever", "cat": "Adjectives"}, {"word": "cloudy", "cat": "Adjectives"}, {"word": "cold", "cat": "Adjectives"}, {"word": "curly", "cat": "Adjectives"}, {"word": "dangerous", "cat": "Adjectives"}, {"word": "different", "cat": "Adjectives"}, {"word": "difficult", "cat": "Adjectives"}, {"word": "dry", "cat": "Adjectives"}, {"word": "easy", "cat": "Adjectives"}, {"word": "exciting", "cat": "Adjectives"}, {"word": "fair", "cat": "Adjectives"}, {"word": "famous", "cat": "Adjectives"}, {"word": "fat", "cat": "Adjectives"}, {"word": "fine", "cat": "Adjectives"}, {"word": "first", "cat": "Adjectives"}, {"word": "frightened", "cat": "Adjectives"}, {"word": "hot", "cat": "Adjectives"}, {"word": "huge", "cat": "Adjectives"}, {"word": "hungry", "cat": "Adjectives"}, {"word": "ill", "cat": "Adjectives"}, {"word": "kind", "cat": "Adjectives"}, {"word": "last", "cat": "Adjectives"}, {"word": "lazy", "cat": "Adjectives"}, {"word": "loud", "cat": "Adjectives"}, {"word": "lucky", "cat": "Adjectives"}, {"word": "mean", "cat": "Adjectives"}, {"word": "naughty", "cat": "Adjectives"}, {"word": "only", "cat": "Adjectives"}, {"word": "opposite", "cat": "Adjectives"}, {"word": "poor", "cat": "Adjectives"}, {"word": "pretty", "cat": "Adjectives"}, {"word": "quick", "cat": "Adjectives"}, {"word": "quiet", "cat": "Adjectives"}, {"word": "ready", "cat": "Adjectives"}, {"word": "rich", "cat": "Adjectives"}, {"word": "safe", "cat": "Adjectives"}, {"word": "second", "cat": "Adjectives"}, {"word": "slow", "cat": "Adjectives"}, {"word": "soft", "cat": "Adjectives"}, {"word": "straight", "cat": "Adjectives"}, {"word": "strong", "cat": "Adjectives"}, {"word": "sunny", "cat": "Adjectives"}, {"word": "surprised", "cat": "Adjectives"}, {"word": "tall", "cat": "Adjectives"}, {"word": "terrible", "cat": "Adjectives"}, {"word": "thick", "cat": "Adjectives"}, {"word": "thin", "cat": "Adjectives"}, {"word": "thirsty", "cat": "Adjectives"}, {"word": "tired", "cat": "Adjectives"}, {"word": "top", "cat": "Adjectives"}, {"word": "weak", "cat": "Adjectives"}, {"word": "wet", "cat": "Adjectives"}, {"word": "windy", "cat": "Adjectives"}, {"word": "worse", "cat": "Adjectives"}, {"word": "worst", "cat": "Adjectives"}, {"word": "wrong", "cat": "Adjectives"}],
+            "A2": [{"word": "alone", "cat": "Adjectives"}, {"word": "amazing", "cat": "Adjectives"}, {"word": "bored", "cat": "Adjectives"}, {"word": "broken", "cat": "Adjectives"}, {"word": "cheap", "cat": "Adjectives"}, {"word": "dark", "cat": "Adjectives"}, {"word": "deep", "cat": "Adjectives"}, {"word": "delicious", "cat": "Adjectives"}, {"word": "early", "cat": "Adjectives"}, {"word": "empty", "cat": "Adjectives"}, {"word": "enormous", "cat": "Adjectives"}, {"word": "enough", "cat": "Adjectives"}, {"word": "excellent", "cat": "Adjectives"}, {"word": "excited", "cat": "Adjectives"}, {"word": "expensive", "cat": "Adjectives"}, {"word": "extinct", "cat": "Adjectives"}, {"word": "far", "cat": "Adjectives"}, {"word": "fast", "cat": "Adjectives"}, {"word": "foggy", "cat": "Adjectives"}, {"word": "friendly", "cat": "Adjectives"}, {"word": "frightening", "cat": "Adjectives"}, {"word": "front", "cat": "Adjectives"}, {"word": "full", "cat": "Adjectives"}, {"word": "furry", "cat": "Adjectives"}, {"word": "glass", "cat": "Adjectives"}, {"word": "gold", "cat": "Adjectives"}, {"word": "half", "cat": "Adjectives"}, {"word": "hard", "cat": "Adjectives"}, {"word": "heavy", "cat": "Adjectives"}, {"word": "high", "cat": "Adjectives"}, {"word": "horrible", "cat": "Adjectives"}, {"word": "important", "cat": "Adjectives"}, {"word": "interested", "cat": "Adjectives"}, {"word": "interesting", "cat": "Adjectives"}, {"word": "kind", "cat": "Adjectives"}, {"word": "large", "cat": "Adjectives"}, {"word": "late", "cat": "Adjectives"}, {"word": "later", "cat": "Adjectives"}, {"word": "left", "cat": "Adjectives"}, {"word": "light", "cat": "Adjectives"}, {"word": "little", "cat": "Adjectives"}, {"word": "lost", "cat": "Adjectives"}, {"word": "lovely", "cat": "Adjectives"}, {"word": "low", "cat": "Adjectives"}, {"word": "lucky", "cat": "Adjectives"}, {"word": "married", "cat": "Adjectives"}, {"word": "metal", "cat": "Adjectives"}, {"word": "missing", "cat": "Adjectives"}, {"word": "modern", "cat": "Adjectives"}, {"word": "next", "cat": "Adjectives"}, {"word": "noisy", "cat": "Adjectives"}, {"word": "online", "cat": "Adjectives"}, {"word": "other", "cat": "Adjectives"}, {"word": "past", "cat": "Adjectives"}, {"word": "plastic", "cat": "Adjectives"}, {"word": "pleased", "cat": "Adjectives"}, {"word": "poor", "cat": "Adjectives"}, {"word": "ready", "cat": "Adjectives"}, {"word": "rich", "cat": "Adjectives"}, {"word": "right", "cat": "Adjectives"}, {"word": "rough", "cat": "Adjectives"}, {"word": "round", "cat": "Adjectives"}, {"word": "silver", "cat": "Adjectives"}, {"word": "soft", "cat": "Adjectives"}, {"word": "soon", "cat": "Adjectives"}, {"word": "special", "cat": "Adjectives"}, {"word": "strange", "cat": "Adjectives"}, {"word": "stripey", "cat": "Adjectives"}, {"word": "sure", "cat": "Adjectives"}, {"word": "sweet", "cat": "Adjectives"}, {"word": "terrible", "cat": "Adjectives"}, {"word": "tidy", "cat": "Adjectives"}, {"word": "untidy", "cat": "Adjectives"}, {"word": "usual", "cat": "Adjectives"}, {"word": "warm", "cat": "Adjectives"}, {"word": "wild", "cat": "Adjectives"}, {"word": "wonderful", "cat": "Adjectives"}, {"word": "wood", "cat": "Adjectives"}, {"word": "wooden", "cat": "Adjectives"}, {"word": "woollen", "cat": "Adjectives"}, {"word": "worried", "cat": "Adjectives"}]
         };
 
-        let currentLevel = "PreA1";
-        let currentWord = "";
-        let currentCat = "";
-        let userSpelling = [];
-        let poolLetters = [];
+        let currentLvl = "PreA1";
+        let targetWord = "";
+        let targetCat = "";
+        let currentBuild = []; // Now stores letters or nulls
+        let scrambledPool = [];
+        let isEvaluating = false;
 
-        function setDifficulty(lvl) {
-            currentLevel = lvl;
-            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        function setLevel(lvl) {
+            currentLvl = lvl;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.getElementById('btn-' + lvl).classList.add('active');
-            setupRound();
+            nextRound();
         }
 
-        function setupRound() {
-            const list = data[currentLevel];
-            const obj = list[Math.floor(Math.random() * list.length)];
-            currentWord = obj.word;
-            currentCat = obj.cat;
-            userSpelling = [];
+        function nextRound() {
+            isEvaluating = false;
+            const list = vocab[currentLvl];
+            const item = list[Math.floor(Math.random() * list.length)];
+            targetWord = item.word;
+            targetCat = item.cat;
             
-            // Create a scrambled pool of letters
-            poolLetters = currentWord.split('').sort(() => Math.random() - 0.5);
+            // Initialize with nulls to preserve fixed slots
+            currentBuild = new Array(targetWord.length).fill(null);
+            scrambledPool = targetWord.split('').sort(() => Math.random() - 0.5);
             
-            document.getElementById('type-hint').innerText = "Hint: " + currentCat;
-            document.getElementById('feedback').innerText = "";
+            document.getElementById('hint').innerText = "Hint: " + targetCat;
+            document.getElementById('msg').innerText = "";
             render();
             playAudio();
         }
 
-        function render() {
-            const answerArea = document.getElementById('answer-area');
-            const scrambleArea = document.getElementById('scramble-area');
+        function render(wrongIndices = []) {
+            const answerGrid = document.getElementById('answer-grid');
+            const poolGrid = document.getElementById('pool-grid');
 
-            // 1. Render the answer slots
-            answerArea.innerHTML = '';
-            for (let i = 0; i < currentWord.length; i++) {
-                const char = userSpelling[i];
+            // Answer Grid
+            answerGrid.innerHTML = '';
+            for (let i = 0; i < targetWord.length; i++) {
+                const char = currentBuild[i];
                 const tile = document.createElement('div');
                 tile.className = 'tile' + (char ? ' filled' : ' empty');
+                if (wrongIndices.includes(i)) tile.classList.add('wrong');
                 tile.innerText = char || '';
-                answerArea.appendChild(tile);
+                answerGrid.appendChild(tile);
             }
 
-            // 2. Render the scramble pool
-            scrambleArea.innerHTML = '';
-            
-            // Calculate which letters from the pool are "left"
-            let tempUser = [...userSpelling];
-            let availablePool = [];
-            poolLetters.forEach(letter => {
-                const idx = tempUser.indexOf(letter);
+            // Pool Grid
+            poolGrid.innerHTML = '';
+            let tempBuild = currentBuild.filter(c => c !== null);
+            scrambledPool.forEach(char => {
+                const idx = tempBuild.indexOf(char);
                 if (idx > -1) {
-                    tempUser.splice(idx, 1); // remove from user tally, don't add to pool
+                    tempBuild.splice(idx, 1);
                 } else {
-                    availablePool.push(letter); // letter is still available
+                    const tile = document.createElement('div');
+                    tile.className = 'tile';
+                    tile.innerText = char;
+                    if (!isEvaluating) tile.onclick = () => addLetter(char);
+                    poolGrid.appendChild(tile);
                 }
             });
-
-            availablePool.forEach(char => {
-                const tile = document.createElement('div');
-                tile.className = 'tile';
-                tile.innerText = char;
-                tile.onclick = () => handleTap(char);
-                scrambleArea.appendChild(tile);
-            });
         }
 
-        function handleTap(char) {
-            userSpelling.push(char);
-            render();
-            if (userSpelling.length === currentWord.length) {
-                checkSpelling();
+        function addLetter(char) {
+            if (isEvaluating) return;
+            const firstEmpty = currentBuild.indexOf(null);
+            if (firstEmpty !== -1) {
+                currentBuild[firstEmpty] = char;
+                render();
+                if (!currentBuild.includes(null)) {
+                    checkWin();
+                }
             }
         }
 
-        function checkSpelling() {
-            if (userSpelling.join('') === currentWord) {
-                const fb = document.getElementById('feedback');
-                fb.innerText = "You got it! 🌟";
-                fb.style.color = "var(--success)";
-                speak("Well done!");
-                setTimeout(setupRound, 1800);
+        function handleBackspace() {
+            if (isEvaluating) return;
+            // Remove the last non-null character
+            for (let i = currentBuild.length - 1; i >= 0; i--) {
+                if (currentBuild[i] !== null) {
+                    currentBuild[i] = null;
+                    break;
+                }
+            }
+            document.getElementById('msg').innerText = "";
+            render();
+        }
+
+        function checkWin() {
+            const buildStr = currentBuild.join('');
+            if (buildStr === targetWord) {
+                document.getElementById('msg').innerText = "Perfect! 🌟";
+                document.getElementById('msg').style.color = "var(--success)";
+                speak("You got it!");
+                setTimeout(nextRound, 1500);
             } else {
-                const fb = document.getElementById('feedback');
-                fb.innerText = "Try again! 🔄";
-                fb.style.color = "orange";
-                setTimeout(resetCurrentWord, 1000);
+                isEvaluating = true;
+                const wrongIndices = [];
+                for (let i = 0; i < currentBuild.length; i++) {
+                    if (currentBuild[i] !== targetWord[i]) {
+                        wrongIndices.push(i);
+                    }
+                }
+                
+                document.getElementById('msg').innerText = "Check the red boxes! 🧐";
+                document.getElementById('msg').style.color = "orange";
+                render(wrongIndices);
+
+                setTimeout(() => {
+                    // CLEAR ONLY WRONG SLOTS - leave correct ones in place
+                    for (let i = 0; i < currentBuild.length; i++) {
+                        if (currentBuild[i] !== targetWord[i]) {
+                            currentBuild[i] = null;
+                        }
+                    }
+                    isEvaluating = false;
+                    document.getElementById('msg').innerText = "Keep going!";
+                    render();
+                }, 1200);
             }
         }
 
-        function resetCurrentWord() {
-            userSpelling = [];
-            document.getElementById('feedback').innerText = "";
-            render();
-        }
-
-        function playAudio() {
-            speak(currentWord);
-        }
-
+        function playAudio() { speak(targetWord); }
         function speak(text) {
-            const synth = window.speechSynthesis;
             const utter = new SpeechSynthesisUtterance(text);
-            utter.rate = 0.7; // slower for kids
-            synth.speak(utter);
+            utter.rate = 0.7;
+            window.speechSynthesis.speak(utter);
         }
 
-        // Auto-start
-        setupRound();
+        nextRound();
     </script>
 </body>
 </html>
